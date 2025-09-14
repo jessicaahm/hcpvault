@@ -1,0 +1,20 @@
+# Ignore all hidden files and directories
+.*
+
+# But don't ignore .gitignore itself
+!.gitignore
+
+# Terraform specific
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
