@@ -1,38 +1,31 @@
-Install Vault CLI (Temp):https://developer.hashicorp.com/vault/install
+### Architecture Diagram
+<img src= "./img/architecture.png">
 
-Create Azure VPN Gateway: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network_gateway.html
+### Use Case
+This repository show connecting to HCP Vault in a multi-cloud environment as followed:
 
-Understand How S2S work: 
-- https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+1. HCP Vault is connected to AWS through transit gateway
+2. Azure instance is able to access HCP Vault
 
-Understand how to configure BGP:
-- https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-aws-bgp
-- https://repost.aws/knowledge-center/vpn-azure-aws-bgp
-
-Troubleshoot connection failure:
-- https://repost.aws/knowledge-center/vpn-ike-connection-failures
-
-Azure DNS Private Rsolver endpoints and rulesets:
-- https://learn.microsoft.com/en-us/azure/dns/private-resolver-endpoints-rulesets
+#### To test the connectivity
 
 Login
 ```sh
-ssh -i ~/.ssh/boundary_key azureuser@20.83.50.199
+# SSH into Azure
+ssh -i ~/.ssh/boundary_key azureuser@${AzureInstanceIP}
 
-# Test Connectivity 
-ping 
+# Ping EC2 Instance IP Address
+ping ${EC2InstanceIP}
+
+# Access HashiCorp Vault
+curl ${HCPVaultPrivateURL}
 ```
-
-### Use Case
-
-- AWS VPC
-- Azure VPC
 
 ### To do list
 - Add AWS Public Subnet route table to point to TGW
 - To use terraform code: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
-- Add Route 53 Resolver
 
 ### Clean-up
-DNS Resolver
-S2S
+```sh
+terraformd destroy
+```
